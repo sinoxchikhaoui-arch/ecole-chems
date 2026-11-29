@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>École Chems · Belvédère, Casablanca</title>
-<meta name="description" content="École Chems, école privée chaleureuse et dynamique au Belvédère, Casablanca. Pédagogie coopérative, sorties éducatives, sport et ateliers. Appelez le 05 22 24 55 18.">
+<title>Groupe scolaire Chems · De la crèche au bac · Casablanca</title>
+<meta name="description" content="Groupe scolaire Chems, Belvédère, Casablanca : de la crèche jusqu'au baccalauréat. Pédagogie coopérative, sorties, sport, ateliers et orientation. Appelez le 05 22 24 55 18.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
@@ -51,8 +51,8 @@ header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-sh
 header.scrolled{background:rgba(255,250,242,.94);backdrop-filter:blur(10px);box-shadow:0 6px 24px -14px rgba(35,48,140,.35)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:84px;gap:18px}
 .logo img{height:56px;width:auto}
-.menu{display:flex;gap:26px;font-weight:700;color:var(--navy)}
-.menu a{position:relative;padding:4px 0}
+.menu{display:flex;gap:22px;font-weight:700;color:var(--navy)}
+.menu a{position:relative;padding:4px 0;white-space:nowrap}
 .menu a::after{content:"";position:absolute;inset:auto 0 -2px;height:3px;border-radius:3px;background:var(--yellow);transform:scaleX(0);transition:transform .3s}
 .menu a:hover::after{transform:scaleX(1)}
 .nav-right{display:flex;align-items:center;gap:12px}
@@ -195,6 +195,60 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
 
+/* parcours : frise crèche -> bac (pinned horizontal scroll) */
+.parcours{background:#fff;padding:0;position:relative}
+.pin{position:sticky;top:0;height:100vh;min-height:620px;display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:hidden;padding-top:84px}
+.par-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.par-head .h2{margin-bottom:0}
+.par-head .lead{max-width:470px;font-size:1rem}
+.road{position:relative}
+.road-line{position:relative;height:6px;margin:0 max(4vw,calc((100vw - 1180px)/2)) 22px;background:#eef0f8;border-radius:6px}
+.road-line i{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:6px;background:linear-gradient(90deg,var(--yellow),var(--sun))}
+[dir=rtl] .road-line i{background:linear-gradient(-90deg,var(--yellow),var(--sun))}
+.road-line img{position:absolute;top:50%;inset-inline-start:0;width:46px;height:46px;margin-top:-23px;margin-inline-start:-23px;filter:drop-shadow(0 6px 10px rgba(242,138,30,.45))}
+.track{display:flex;gap:26px;width:max-content;padding-inline:max(4vw,calc((100vw - 1180px)/2));will-change:transform}
+.stop{flex:none;width:300px;background:#fff;border-radius:22px;padding:12px 12px 20px;box-shadow:0 18px 40px -26px rgba(35,48,140,.55),inset 0 0 0 1.5px #eef0f8;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;transform-style:preserve-3d}
+.stop.on{box-shadow:0 26px 50px -24px rgba(35,48,140,.6),inset 0 0 0 2.5px var(--c)}
+.stop .ph{height:clamp(120px,24vh,250px);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.stop .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.stop.on .ph img{transform:scale(1.06)}
+.stop .lvl{display:inline-block;background:var(--c);color:#fff;font-family:var(--fh);font-weight:800;font-size:.85rem;padding:3px 12px;border-radius:999px;margin:0 6px 8px}
+.stop h3{font-size:1.2rem;margin:0 6px 4px}
+.stop p{font-size:.92rem;color:var(--muted);margin:0 6px}
+.stop.bac{--c:var(--yellow);background:linear-gradient(160deg,var(--navy),var(--navy-d));display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.stop.bac .cap{flex:1;display:grid;place-items:center;min-height:clamp(110px,22vh,220px);background:radial-gradient(circle,rgba(249,195,26,.28),transparent 65%)}
+.stop.bac .cap svg{width:110px;animation:float 4s ease-in-out infinite}
+.stop.bac .lvl{color:var(--navy);align-self:flex-start}
+.stop.bac h3{color:#fff;font-size:1.4rem}
+.stop.bac p{color:#c8cdf0}
+
+/* promotions */
+.promos{padding:80px 0}
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.promo-cards{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.promo{border-radius:var(--r);padding:28px 24px;display:flex;flex-direction:column;gap:6px;min-height:210px;justify-content:flex-end;position:relative;overflow:hidden}
+.promo small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+[dir=rtl] .promo small{letter-spacing:0;font-size:.9rem}
+.promo strong{font-family:var(--fh);font-size:1.45rem;line-height:1.1}
+.promo.first{background:linear-gradient(150deg,var(--sun),#f05a24);color:#fff;box-shadow:0 24px 44px -22px rgba(242,90,36,.7)}
+.promo.first .promo-sun{position:absolute;width:130px;top:-20px;inset-inline-end:-20px;opacity:.35;filter:brightness(1.6);animation:turn 40s linear infinite}
+.promo.next{border:2.5px dashed #d6d9ee;color:var(--muted)}
+.promo.next strong{color:var(--navy)}
+
+/* outings */
+.h2.fun span{display:block;color:var(--sun)}
+.ribbon{margin-top:56px;overflow:hidden;padding:14px 0}
+.ribbon-track{display:flex;gap:18px;width:max-content;will-change:transform}
+.ribbon-track img{height:260px;width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:20px;cursor:zoom-in;box-shadow:0 18px 34px -22px rgba(35,48,140,.6);transition:transform .4s}
+.ribbon-track img:nth-child(odd){transform:rotate(-2deg) translateY(8px)}
+.ribbon-track img:nth-child(even){transform:rotate(2deg)}
+.ribbon-track img:hover{transform:scale(1.06) rotate(0)}
+.ribbon-hint{text-align:center;color:var(--muted);font-size:.88rem;margin-top:10px}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(15,20,60,.88);display:grid;place-items:center;padding:4vmin;cursor:zoom-out}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:100%;max-height:100%;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lightbox button{position:absolute;top:18px;inset-inline-end:22px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:1.8rem;cursor:pointer}
+
 /* responsive */
 @media (max-width:1020px){
   .menu{display:none}
@@ -211,6 +265,16 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
   .about-photos{height:380px}
   .nav .btn .t{display:none}
   .nav .btn{padding:11px}
+  /* frise : simple swipe on phones */
+  .parcours{padding:72px 0}
+  .pin{position:static;height:auto;min-height:0;padding-top:0}
+  .road-line{display:none}
+  .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;transform:none!important;scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .stop{width:78vw;max-width:320px;scroll-snap-align:center}
+  .stop .ph{height:200px}
+  .promo-grid{grid-template-columns:1fr}
+  .ribbon-track img{height:200px}
 }
 @media (max-width:560px){
   .cards,.steps,.values{grid-template-columns:1fr}
@@ -221,6 +285,8 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
   .badge{width:160px;height:160px}
   .badge .bot{font-size:1.15rem}
   .b1{inset-inline-start:0}.b2{inset-inline-end:0}
+  .promo-cards{grid-template-columns:1fr}
+  .promo{min-height:150px}
 }
 </style>
 </head>
@@ -228,11 +294,12 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
 
 <header id="top">
   <div class="wrap nav">
-    <a href="#accueil" class="logo" aria-label="École Chems"><img src="img/logo.png" alt="École Chems"></a>
+    <a href="#accueil" class="logo" aria-label="École Chems"><img src="img/logo.png" alt="Groupe scolaire Chems"></a>
     <nav class="menu" id="menu">
       <a href="#ecole" data-i18n="nav1">L'école</a>
+      <a href="#parcours" data-i18n="nav6">Crèche → Bac</a>
       <a href="#pedagogie" data-i18n="nav2">Pédagogie</a>
-      <a href="#vie" data-i18n="nav3">Vie scolaire</a>
+      <a href="#vie" data-i18n="nav3">Sorties</a>
       <a href="#inscriptions" data-i18n="nav4">Inscriptions</a>
       <a href="#contact" data-i18n="nav5">Contact</a>
     </nav>
@@ -251,14 +318,15 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
 <section class="hero" id="accueil">
   <div class="wrap hero-grid">
     <div class="rv">
-      <span class="eyebrow" data-i18n="heroEy">École privée · Belvédère, Casablanca</span>
-      <h1 data-i18n="heroH">Une école chaleureuse où chaque enfant <em>grandit au soleil</em></h1>
-      <p class="lead" data-i18n="heroP">À l'École Chems, on apprend ensemble, on découvre, on bouge et on s'épanouit. Une équipe dynamique et proche des familles, au cœur du Belvédère.</p>
+      <span class="eyebrow" data-i18n="heroEy">Groupe scolaire · Belvédère, Casablanca</span>
+      <h1 data-i18n="heroH">De la crèche au bac, chaque enfant <em>grandit au soleil</em></h1>
+      <p class="lead" data-i18n="heroP">Au Groupe scolaire Chems, on apprend ensemble, on découvre, on bouge et on s'épanouit, de la crèche jusqu'au baccalauréat. Une équipe dynamique et proche des familles, au cœur du Belvédère.</p>
       <div class="hero-ctas">
         <a class="btn btn-sun" href="tel:+212522245518"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span data-i18n="callNum">Appeler le 05 22 24 55 18</span></a>
         <a class="btn btn-ghost" href="#inscriptions" data-i18n="heroB2">Inscrire mon enfant</a>
       </div>
       <div class="hero-meta">
+        <span><i style="background:var(--sun)"></i><b data-i18n="m0">Crèche · Maternelle · Primaire · Collège · Lycée</b></span>
         <span><i style="background:var(--teal)"></i><b data-i18n="m1">Pédagogie coopérative</b></span>
         <span><i style="background:var(--lime)"></i><b data-i18n="m2">Sport & sorties</b></span>
         <span><i style="background:var(--purple)"></i><b data-i18n="m3">Français · Arabe</b></span>
@@ -274,7 +342,7 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
           </g>
         </svg>
       </div>
-      <div class="hero-photo"><img src="img/sport-groupe.jpg" alt="Les élèves de l'École Chems sur le terrain de sport"></div>
+      <div class="hero-photo" data-depth="10"><img src="img/sortie-corde-soleil.jpg" alt="Les élèves du Groupe scolaire Chems jouent au tir à la corde au soleil"></div>
       <div class="bubble b1"><b style="background:var(--teal)">✓</b><span data-i18n="bub1">Une équipe à l'écoute</span></div>
       <div class="bubble b2"><b style="background:#fff3dd"><img class="sun-ic" src="img/soleil.png" alt=""></b><span data-i18n="bub2">Apprendre avec le sourire</span></div>
     </div>
@@ -288,18 +356,97 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
   <div class="wrap about-grid">
     <div class="about-photos rv">
       <div class="sun-dot"></div>
-      <img class="ap1" src="img/ferme-potager.jpg" alt="Sortie pédagogique au potager">
-      <img class="ap2" src="img/ateliers-coloriage.jpg" alt="Atelier coloriage">
+      <img class="ap1" src="img/maternelle-classe.jpg" alt="Une classe de maternelle assise en cercle autour de la maîtresse" style="object-position:50% 70%">
+      <img class="ap2" src="img/creche-balles.jpg" alt="Les tout-petits de la crèche dans la piscine à balles">
     </div>
     <div class="rv">
       <span class="eyebrow" data-i18n="abEy">Notre école</span>
-      <h2 class="h2" data-i18n="abH">Bienvenue à l'École Chems</h2>
-      <p class="lead" data-i18n="abP">Chems, c'est le soleil : une école où chaque enfant se sent attendu et en confiance. Nous accompagnons nos élèves avec exigence et bienveillance, en travaillant main dans la main avec les parents.</p>
+      <h2 class="h2" data-i18n="abH">Bienvenue au Groupe scolaire Chems</h2>
+      <p class="lead" data-i18n="abP">Chems, c'est le soleil : un groupe scolaire où chaque enfant se sent attendu et en confiance, de ses premiers pas à la crèche jusqu'au bac. Nous accompagnons nos élèves avec exigence et bienveillance, main dans la main avec les parents.</p>
       <div class="values">
         <div class="value"><b style="background:var(--sun)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></b><div><h3 data-i18n="v1h">Chaleur</h3><p data-i18n="v1p">Un cadre familial et rassurant.</p></div></div>
         <div class="value"><b style="background:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></b><div><h3 data-i18n="v2h">Dynamisme</h3><p data-i18n="v2p">Projets, sorties et activités toute l'année.</p></div></div>
         <div class="value"><b style="background:var(--purple)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></b><div><h3 data-i18n="v3h">Communication</h3><p data-i18n="v3p">Un lien étroit et régulier avec les familles.</p></div></div>
         <div class="value"><b style="background:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m12 15-3.5 2 1-4-3-2.7 4-.3L12 6l1.5 4 4 .3-3 2.7 1 4z"/><circle cx="12" cy="12" r="10"/></svg></b><div><h3 data-i18n="v4h">Excellence</h3><p data-i18n="v4p">Des bases solides pour réussir.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS : frise crèche -> bac -->
+<section class="parcours" id="parcours">
+  <div class="pin">
+    <div class="wrap par-head">
+      <div>
+        <span class="eyebrow" data-i18n="paEy">Un seul parcours</span>
+        <h2 class="h2" data-i18n="paH">De la crèche jusqu'au bac</h2>
+      </div>
+      <p class="lead" data-i18n="paP">Votre enfant peut faire toute sa scolarité avec nous : les mêmes valeurs et la même équipe attentive, de ses premiers pas jusqu'au baccalauréat.</p>
+    </div>
+    <div class="road" id="road">
+      <div class="road-line"><i id="roadFill"></i><img src="img/soleil.png" alt="" id="roadSun"></div>
+      <div class="track" id="track">
+        <article class="stop" style="--c:var(--sun)">
+          <div class="ph"><img src="img/creche-piscine-balles.jpg" alt="Un tout-petit joue dans la piscine à balles de la crèche" style="object-position:50% 40%"></div>
+          <span class="lvl" data-i18n="t1l">Crèche</span><h3 data-i18n="t1h">Éveil et premiers copains</h3>
+          <p data-i18n="t1p">Motricité, jeux et douceur dans un espace coloré et sécurisé.</p>
+        </article>
+        <article class="stop" style="--c:var(--lime)">
+          <div class="ph"><img src="img/maternelle-classe.jpg" alt="Une classe de maternelle en cercle autour de la maîtresse" style="object-position:50% 68%"></div>
+          <span class="lvl" data-i18n="t2l">Maternelle</span><h3 data-i18n="t2h">Apprendre en jouant</h3>
+          <p data-i18n="t2p">Les couleurs, les saisons, les jours de la semaine… et le plaisir de découvrir ensemble.</p>
+        </article>
+        <article class="stop" style="--c:var(--teal)">
+          <div class="ph"><img src="img/sortie-jeux-parc.jpg" alt="Des élèves de primaire jouent ensemble dans un parc"></div>
+          <span class="lvl" data-i18n="t3l">Primaire</span><h3 data-i18n="t3h">Des bases solides</h3>
+          <p data-i18n="t3p">Lire, écrire, compter, raisonner, en français et en arabe, avec une pédagogie coopérative.</p>
+        </article>
+        <article class="stop" style="--c:var(--purple)">
+          <div class="ph"><img src="img/college-tir-corde.jpg" alt="Des collégiens font un tir à la corde"></div>
+          <span class="lvl" data-i18n="t4l">Collège</span><h3 data-i18n="t4h">Grandir en équipe</h3>
+          <p data-i18n="t4p">Autonomie, méthode de travail et esprit d'équipe, en classe comme en dehors.</p>
+        </article>
+        <article class="stop" style="--c:var(--navy)">
+          <div class="ph"><img src="img/lycee-promo-salon.jpg" alt="Un groupe de lycéens du Groupe scolaire Chems"></div>
+          <span class="lvl" data-i18n="t5l">Lycée</span><h3 data-i18n="t5h">Cap sur le bac</h3>
+          <p data-i18n="t5p">Un accompagnement exigeant pour préparer le baccalauréat en confiance.</p>
+        </article>
+        <article class="stop" style="--c:var(--sun)">
+          <div class="ph"><img src="img/lycee-salon-lecture.jpg" alt="Un lycéen lit la brochure d'une université au salon de l'orientation" style="object-position:50% 35%"></div>
+          <span class="lvl" data-i18n="t6l">Orientation</span><h3 data-i18n="t6h">Préparer l'après-bac</h3>
+          <p data-i18n="t6p">Au salon de l'orientation, nos lycéens rencontrent universités et grandes écoles, au Maroc et à l'étranger.</p>
+        </article>
+        <article class="stop bac">
+          <div class="cap" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M32 10 2 24l30 14 30-14z" fill="#fff"/><path d="M14 30v12c0 5 8 9 18 9s18-4 18-9V30L32 38z" fill="#fff" opacity=".85"/><path d="M56 26v16" stroke="#f9c31a" stroke-width="3" stroke-linecap="round"/><circle cx="56" cy="44" r="3.5" fill="#f9c31a"/></svg>
+          </div>
+          <span class="lvl" data-i18n="t7l">Baccalauréat</span><h3 data-i18n="t7h">Notre première promotion !</h3>
+          <p data-i18n="t7p">Nos premiers élèves sont allés au bout du parcours. Bravo à nos bacheliers !</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMOTIONS DU BAC -->
+<section class="promos" id="bacheliers">
+  <div class="wrap promo-grid">
+    <div class="rv">
+      <span class="eyebrow" data-i18n="prEy">Nos bacheliers</span>
+      <h2 class="h2" data-i18n="prH">Chaque année, une nouvelle promotion</h2>
+      <p class="lead" data-i18n="prP">Ici, nous célébrerons chaque promotion de bacheliers du Groupe scolaire Chems. Tout commence avec la première.</p>
+    </div>
+    <div class="promo-cards">
+      <div class="promo first rv">
+        <img src="img/soleil.png" alt="" class="promo-sun">
+        <small data-i18n="pr1s">Promotion n° 1</small>
+        <strong data-i18n="pr1h">Notre première promotion</strong>
+        <span data-i18n="pr1p">Les photos de la cérémonie arrivent bientôt ☀</span>
+      </div>
+      <div class="promo next rv">
+        <small data-i18n="pr2s">Promotion n° 2</small>
+        <strong data-i18n="pr2h">L'année prochaine…</strong>
+        <span data-i18n="pr2p">Nos lycéens s'y préparent déjà.</span>
       </div>
     </div>
   </div>
@@ -316,7 +463,7 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
       <p class="lead" data-i18n="peP">Notre projet d'établissement place l'enfant au centre : coopération, dialogue et encouragement au quotidien.</p>
     </div>
     <div class="cards">
-      <article class="card rv" style="--c:var(--teal)"><img src="img/classe-cooperative.jpg" alt=""><div class="note"><h3 data-i18n="c1h">Pédagogie coopérative</h3><p data-i18n="c1p">Un projet d'établissement axé sur l'entraide : les élèves apprennent les uns avec les autres.</p></div><span class="stripes"></span><span class="num">01</span></article>
+      <article class="card rv" style="--c:var(--teal)"><img src="img/maternelle-classe.jpg" alt="" style="object-position:50% 62%"><div class="note"><h3 data-i18n="c1h">Pédagogie coopérative</h3><p data-i18n="c1p">Un projet d'établissement axé sur l'entraide : les élèves apprennent les uns avec les autres.</p></div><span class="stripes"></span><span class="num">01</span></article>
       <article class="card rv" style="--c:var(--purple)"><img src="img/motivation.jpg" alt=""><div class="note"><h3 data-i18n="c2h">Motiver et valoriser</h3><p data-i18n="c2p">La direction encourage élèves et enseignants avec des prix et des distinctions qui renforcent l'envie d'apprendre.</p></div><span class="stripes"></span><span class="num">02</span></article>
       <article class="card rv" style="--c:var(--teal)"><img src="img/evaluation.jpg" alt=""><div class="note"><h3 data-i18n="c3h">Une évaluation adaptée</h3><p data-i18n="c3p">Un système d'évaluation qui aide chaque enfant à progresser, plutôt qu'à se comparer.</p></div><span class="stripes"></span><span class="num">03</span></article>
       <article class="card rv" style="--c:var(--purple)"><img src="img/ateliers-coloriage.jpg" alt=""><div class="note"><h3 data-i18n="c4h">Communication</h3><p data-i18n="c4p">Une importance particulière est réservée au dialogue entre l'école, les élèves et les parents.</p></div><span class="stripes"></span><span class="num">04</span></article>
@@ -328,9 +475,9 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
 <section id="vie">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow" data-i18n="viEy">Vie scolaire</span>
-      <h2 class="h2" data-i18n="viH">À l'École Chems…</h2>
-      <p class="lead" data-i18n="viP">L'école ne s'arrête pas à la salle de classe. Sorties, sport et ateliers rythment l'année de nos élèves.</p>
+      <span class="eyebrow" data-i18n="viEy">Sorties & vie scolaire</span>
+      <h2 class="h2 fun" data-i18n="viH">On étudie, certes… <span>mais on n'oublie pas le plaisir !</span></h2>
+      <p class="lead" data-i18n="viP">Le plaisir de sortir ensemble, de voyager ensemble et de prendre du bon temps. Nos sorties mêlent découverte, jeux, sport et ateliers créatifs.</p>
     </div>
     <div class="life-grid">
       <div class="rv">
@@ -351,23 +498,39 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
       </div>
       <div class="rv">
         <div class="collage" style="--c:var(--purple)">
-          <img src="img/ateliers-coloriage.jpg" alt="" style="grid-column:1/3">
-          <img src="img/classe-cooperative.jpg" alt=""><img src="img/evaluation.jpg" alt="">
-          <div class="badge"><div class="top"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-i18n="atChems">À l'École Chems</span></div><div class="bot" data-i18n="l3">je crée et je joue</div></div>
+          <img src="img/sortie-peinture.jpg" alt="" style="grid-column:1/3;object-position:50% 70%">
+          <img src="img/sortie-tasses-peintes.jpg" alt=""><img src="img/sortie-atelier-ombre.jpg" alt="">
+          <div class="badge"><div class="top"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-i18n="atChems">À l'École Chems</span></div><div class="bot" data-i18n="l3">je crée</div></div>
         </div>
-        <p class="life-cap" data-i18n="l3c">Ateliers péri-éducatifs sur le temps de midi : jeux de société, coloriages, activités manuelles…</p>
+        <p class="life-cap" data-i18n="l3c">Ateliers créatifs en plein air : peinture, poterie, activités manuelles… et chacun repart avec sa création.</p>
       </div>
       <div class="rv">
         <div class="collage" style="--c:var(--teal)">
-          <img src="img/sorties-fraises.jpg" alt="" style="grid-column:1/3">
-          <img src="img/sport-groupe.jpg" alt=""><img src="img/motivation.jpg" alt="">
-          <div class="badge"><div class="top"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-i18n="atChems">À l'École Chems</span></div><div class="bot" data-i18n="l4">je grandis</div></div>
+          <img src="img/sortie-corde-soleil.jpg" alt="" style="grid-column:1/3;object-position:50% 70%">
+          <img src="img/sortie-jeux-parc.jpg" alt=""><img src="img/college-tir-corde.jpg" alt="">
+          <div class="badge"><div class="top"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-i18n="atChems">À l'École Chems</span></div><div class="bot" data-i18n="l4">on joue ensemble</div></div>
         </div>
-        <p class="life-cap" data-i18n="l4c">Autonomie, confiance en soi et vivre-ensemble : des valeurs que l'on cultive chaque jour.</p>
+        <p class="life-cap" data-i18n="l4c">Jeux d'équipe, grands espaces et fous rires : partir ensemble, c'est aussi apprendre à vivre ensemble.</p>
       </div>
     </div>
   </div>
+  <div class="ribbon rv" id="ribbon" aria-label="Photos des sorties">
+    <div class="ribbon-track" id="ribbonTrack">
+      <img src="img/sortie-promenade.jpg" alt="Sortie : les élèves marchent vers le terrain de jeux" style="object-position:50% 75%">
+      <img src="img/sortie-tasses-peintes.jpg" alt="Les tasses peintes par les élèves">
+      <img src="img/sortie-jeux-parc.jpg" alt="Jeux collectifs dans un parc">
+      <img src="img/sortie-atelier-arbre.jpg" alt="Atelier à l'ombre d'un arbre" style="object-position:50% 70%">
+      <img src="img/sortie-corde-soleil.jpg" alt="Tir à la corde au soleil">
+      <img src="img/sortie-peinture.jpg" alt="Atelier peinture en plein air">
+      <img src="img/college-tir-corde.jpg" alt="Tir à la corde entre collégiens">
+      <img src="img/sortie-atelier-ombre.jpg" alt="Atelier sous la pergola">
+      <img src="img/lycee-salon-groupe.jpg" alt="Les lycéens au salon de l'orientation">
+    </div>
+  </div>
+  <p class="ribbon-hint" data-i18n="ribHint">Cliquez sur une photo pour l'agrandir</p>
 </section>
+
+<div class="lightbox" id="lightbox" hidden><button aria-label="Fermer">×</button><img alt=""></div>
 
 <!-- ADMISSIONS -->
 <section class="adm" id="inscriptions">
@@ -375,7 +538,7 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
     <div class="rv">
       <span class="eyebrow" data-i18n="adEy">Inscriptions</span>
       <h2 class="h2" data-i18n="adH">Inscrire votre enfant, simplement</h2>
-      <p class="lead" data-i18n="adP">Nous prenons le temps de rencontrer chaque famille. Voici comment se passe une inscription à l'École Chems.</p>
+      <p class="lead" data-i18n="adP">Nous prenons le temps de rencontrer chaque famille. Voici comment se passe une inscription au Groupe scolaire Chems.</p>
     </div>
     <div class="steps">
       <div class="step rv"><h3 data-i18n="s1h">Appelez-nous</h3><p data-i18n="s1p">Un premier échange pour répondre à vos questions.</p></div>
@@ -400,6 +563,7 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
     </div>
     <div class="rv">
       <details><summary data-i18n="q1">Comment inscrire mon enfant ?</summary><p data-i18n="a1">Appelez-nous au 05 22 24 55 18 pour convenir d'un rendez-vous. Nous vous expliquerons les étapes et les documents à fournir.</p></details>
+      <details><summary data-i18n="q6">Quels niveaux accueillez-vous ?</summary><p data-i18n="a6">Toute la scolarité, de la crèche jusqu'au baccalauréat : crèche, maternelle, primaire, collège et lycée.</p></details>
       <details><summary data-i18n="q2">Peut-on visiter l'école avant de s'inscrire ?</summary><p data-i18n="a2">Bien sûr ! Nous vous accueillons avec plaisir sur rendez-vous pour découvrir les classes, le terrain et rencontrer l'équipe.</p></details>
       <details><summary data-i18n="q3">Quels sont les frais de scolarité ?</summary><p data-i18n="a3">Les frais dépendent du niveau. Ils vous sont communiqués directement par téléphone ou lors de votre visite.</p></details>
       <details><summary data-i18n="q4">Quelles langues sont enseignées ?</summary><p data-i18n="a4">Le français et l'arabe sont au cœur des apprentissages. Contactez-nous pour le détail du programme par niveau.</p></details>
@@ -431,8 +595,8 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
 
 <footer>
   <div class="wrap foot">
-    <img src="img/logo.png" alt="École Chems">
-    <span data-i18n="foot">© 2026 École Chems · Belvédère, Casablanca</span>
+    <img src="img/logo.png" alt="Groupe scolaire Chems">
+    <span data-i18n="foot">© 2026 Groupe scolaire Chems · Belvédère, Casablanca</span>
     <a href="#accueil" class="up"><img src="img/soleil.png" alt=""><span data-i18n="up">Retour en haut</span></a>
   </div>
 </footer>
@@ -444,15 +608,15 @@ footer{background:var(--navy-d);color:#c8cdf0;padding:40px 0 100px;font-size:.92
 const T={
 fr:{},
 ar:{
-nav1:"المدرسة",nav2:"منهجنا",nav3:"الحياة المدرسية",nav4:"التسجيل",nav5:"اتصل بنا",call:"اتصل",
-heroEy:"مدرسة خاصة · بلفيدير، الدار البيضاء",
-heroH:"مدرسة دافئة حيث يكبر كل طفل <em>تحت الشمس</em>",
-heroP:"في مدرسة شمس نتعلّم معًا، نكتشف، نتحرّك ونتفتّح. فريق ديناميكي وقريب من الأسر في قلب حي بلفيدير.",
+nav1:"المدرسة",nav2:"منهجنا",nav3:"الخرجات",nav4:"التسجيل",nav5:"اتصل بنا",call:"اتصل",
+heroEy:"مجموعة مدارس شمس · بلفيدير، الدار البيضاء",
+heroH:"من الحضانة إلى الباكالوريا، يكبر كل طفل <em>تحت الشمس</em>",
+heroP:"في مجموعة مدارس شمس نتعلّم معًا، نكتشف، نتحرّك ونتفتّح، من الحضانة حتى الباكالوريا. فريق ديناميكي وقريب من الأسر في قلب حي بلفيدير.",
 callNum:"اتصل بنا: <bdi dir=\"ltr\">05 22 24 55 18</bdi>",heroB2:"سجّل طفلك",
 m1:"بيداغوجيا تعاونية",m2:"رياضة وخرجات",m3:"الفرنسية · العربية",
 bub1:"فريق يُصغي إليكم",bub2:"نتعلّم بابتسامة",
-abEy:"مدرستنا",abH:"مرحبًا بكم في مدرسة شمس",
-abP:"شمس تعني الشمس: مدرسة يشعر فيها كل طفل بالترحيب والثقة. نرافق تلاميذنا بجدّية ورعاية، يدًا بيد مع الآباء.",
+abEy:"مدرستنا",abH:"مرحبًا بكم في مجموعة مدارس شمس",
+abP:"شمس تعني الشمس: مؤسسة يشعر فيها كل طفل بالترحيب والثقة، من خطواته الأولى في الحضانة حتى الباكالوريا. نرافق تلاميذنا بجدّية ورعاية، يدًا بيد مع الآباء.",
 v1h:"الدفء",v1p:"إطار عائلي ومطمئن.",v2h:"الحيوية",v2p:"مشاريع وخرجات وأنشطة طوال السنة.",
 v3h:"التواصل",v3p:"علاقة وثيقة ومنتظمة مع الأسر.",v4h:"التميّز",v4p:"أسس متينة للنجاح.",
 peEy:"منهجنا",peH:"نتعلّم معًا، كلٌّ بإيقاعه",
@@ -461,14 +625,14 @@ c1h:"بيداغوجيا تعاونية",c1p:"مشروع مؤسسة قائم عل
 c2h:"التحفيز والتقدير",c2p:"تقوم إدارة المدرسة بتحفيز المتعلّمين والمعلّمين وتقديم جوائز وتقديرات تزيد من الكفاءة التعليمية.",
 c3h:"نظام تقويم ملائم",c3p:"نظام تقويم يساعد على تفعيل العملية التعليمية ويُعين كل طفل على التقدّم بدل المقارنة.",
 c4h:"التواصل",c4p:"نولي أهمية خاصة للحوار بين المدرسة والتلاميذ والآباء.",
-viEy:"الحياة المدرسية",viH:"في مدرسة شمس…",
-viP:"المدرسة لا تتوقف عند القسم. الخرجات والرياضة والورشات تُضفي الحيوية على سنة تلاميذنا.",
-atChems:"في مدرسة شمس",l1:"نكتشف",l2:"أمارس الرياضة",l3:"أبدع وألعب",l4:"أكبر",
+viEy:"الخرجات والحياة المدرسية",viH:"ندرس، نعم… <span>لكن لا ننسى المتعة!</span>",
+viP:"متعة الخروج معًا، والسفر معًا، وقضاء وقت ممتع. خرجاتنا تجمع بين الاكتشاف واللعب والرياضة والورشات الإبداعية.",
+atChems:"في مدرسة شمس",l1:"نكتشف",l2:"أمارس الرياضة",l3:"أبدع",l4:"نلعب معًا",
 l1c:"كل خرجاتنا ذات طابع تربوي وقيمة ثقافية: الضيعة، الحديقة، الحيوانات، القطف…",
 l2c:"كرة القدم، ألعاب جماعية وتنمية حركية في ملعب كبير في الهواء الطلق.",
-l3c:"ورشات تربوية موازية وقت الزوال: ألعاب جماعية، تلوين، أعمال يدوية…",
-l4c:"الاستقلالية، الثقة في النفس والعيش المشترك: قيم نزرعها كل يوم.",
-adEy:"التسجيل",adH:"سجّل طفلك ببساطة",adP:"نأخذ الوقت للقاء كل أسرة. هكذا يتم التسجيل في مدرسة شمس.",
+l3c:"ورشات إبداعية في الهواء الطلق: رسم، فخار، أعمال يدوية… وكل واحد يعود بإبداعه.",
+l4c:"ألعاب جماعية وفضاءات واسعة وضحك: الخروج معًا هو أيضًا تعلّم العيش معًا.",
+adEy:"التسجيل",adH:"سجّل طفلك ببساطة",adP:"نأخذ الوقت للقاء كل أسرة. هكذا يتم التسجيل في مجموعة مدارس شمس.",
 s1h:"اتصل بنا",s1p:"أول حديث للإجابة عن أسئلتكم.",s2h:"زوروا المدرسة",s2p:"تعرّفوا على الفريق واكتشفوا المكان مع طفلكم.",
 s3h:"أعدّوا الملف",s3p:"نسلّمكم لائحة الوثائق ورسوم التمدرس.",s4h:"مرحبًا!",s4p:"ينضم طفلكم إلى عائلة شمس الكبيرة.",
 boxH:"المقاعد محدودة: حدّدوا موعدًا",boxP:"تُبلَّغ رسوم التمدرس والمقاعد المتاحة عبر الهاتف أو أثناء زيارتكم.",
@@ -480,19 +644,57 @@ q4:"ما هي اللغات المدرَّسة؟",a4:"الفرنسية والعر
 q5:"ما هي الأنشطة خارج الدروس؟",a5:"رياضة في الهواء الطلق، خرجات تربوية وثقافية، ورشات وقت الزوال (ألعاب جماعية، تلوين…) ومشاريع طوال السنة.",
 coEy:"اتصل بنا",coH:"تعالوا للقائنا",coP:"فريقنا يجيبكم بكل سرور ويستقبلكم على موعد.",
 ciTel:"الهاتف",ciAdr:"العنوان",adr:"رقم 6، زنقة نوفشاتيل، بلفيدير، الدار البيضاء",
-foot:"© 2026 مدرسة شمس · بلفيدير، الدار البيضاء",up:"العودة إلى الأعلى",
-strip:["بيداغوجيا تعاونية","خرجات تربوية","رياضة في الهواء الطلق","ورشات وقت الزوال","تواصل مع الآباء","فريق ديناميكي"]
+foot:"© 2026 مجموعة مدارس شمس · بلفيدير، الدار البيضاء",up:"العودة إلى الأعلى",
+nav6:"المسار الدراسي",
+m0:"حضانة · روض · ابتدائي · إعدادي · ثانوي",
+paEy:"مسار واحد",
+paH:"من الحضانة إلى الباكالوريا",
+paP:"يمكن لطفلكم أن يقضي كل مساره الدراسي معنا: نفس القيم ونفس الفريق المُنصت، من خطواته الأولى حتى الباكالوريا.",
+t1l:"الحضانة",
+t1h:"اليقظة وأول الأصدقاء",
+t1p:"حركة ولعب وحنان في فضاء ملوّن وآمن.",
+t2l:"الروض",
+t2h:"نتعلّم ونحن نلعب",
+t2p:"الألوان، الفصول، أيام الأسبوع… ومتعة الاكتشاف معًا.",
+t3l:"الابتدائي",
+t3h:"أسس متينة",
+t3p:"القراءة والكتابة والحساب والتفكير، بالعربية والفرنسية، ببيداغوجيا تعاونية.",
+t4l:"الإعدادي",
+t4h:"نكبر كفريق",
+t4p:"الاستقلالية ومنهجية العمل وروح الفريق، داخل القسم وخارجه.",
+t5l:"الثانوي",
+t5h:"الوجهة: الباكالوريا",
+t5p:"مواكبة جادّة للتحضير للباكالوريا بثقة.",
+t6l:"التوجيه",
+t6h:"التحضير لما بعد الباكالوريا",
+t6p:"في معرض التوجيه، يلتقي تلاميذنا بالجامعات والمدارس العليا، في المغرب والخارج.",
+t7l:"الباكالوريا",
+t7h:"فوجنا الأول!",
+t7p:"أول تلاميذنا أتمّوا المسار. تهانينا لحاملي الباكالوريا!",
+prEy:"حاملو الباكالوريا",
+prH:"كل سنة، فوج جديد",
+prP:"هنا سنحتفي بكل فوج من حاملي الباكالوريا في مجموعة مدارس شمس. والبداية مع الفوج الأول.",
+pr1s:"الفوج رقم 1",
+pr1h:"فوجنا الأول",
+pr1p:"صور الحفل قريبًا ☀",
+pr2s:"الفوج رقم 2",
+pr2h:"السنة المقبلة…",
+pr2p:"تلاميذنا في الثانوي يستعدّون له منذ الآن.",
+ribHint:"اضغطوا على صورة لتكبيرها",
+q6:"ما هي المستويات التي تستقبلونها؟",
+a6:"كل المسار الدراسي من الحضانة حتى الباكالوريا: الحضانة، الروض، الابتدائي، الإعدادي والثانوي.",
+strip:["من الحضانة إلى الباكالوريا", "بيداغوجيا تعاونية", "خرجات ورحلات", "رياضة في الهواء الطلق", "ورشات إبداعية", "معرض التوجيه", "تواصل مع الآباء"]
 },
 en:{
-nav1:"Our school",nav2:"Teaching",nav3:"School life",nav4:"Admissions",nav5:"Contact",call:"Call",
-heroEy:"Private school · Belvédère, Casablanca",
-heroH:"A warm school where every child <em>grows in the sun</em>",
-heroP:"At École Chems we learn together, explore, move and thrive. A lively team, close to families, in the heart of Belvédère.",
+nav1:"Our school",nav2:"Teaching",nav3:"Outings",nav4:"Admissions",nav5:"Contact",call:"Call",
+heroEy:"School group · Belvédère, Casablanca",
+heroH:"From nursery to the bac, every child <em>grows in the sun</em>",
+heroP:"At Chems School Group we learn together, explore, move and thrive, from nursery all the way to the baccalaureate. A lively team, close to families, in the heart of Belvédère.",
 callNum:"Call 05 22 24 55 18",heroB2:"Enrol my child",
 m1:"Cooperative learning",m2:"Sport & outings",m3:"French · Arabic",
 bub1:"A team that listens",bub2:"Learning with a smile",
-abEy:"Our school",abH:"Welcome to École Chems",
-abP:"Chems means sun: a school where every child feels welcome and confident. We support our pupils with high standards and kindness, hand in hand with parents.",
+abEy:"Our school",abH:"Welcome to Chems School Group",
+abP:"Chems means sun: a school where every child feels welcome and confident, from their first steps in nursery to the baccalaureate. We support our pupils with high standards and kindness, hand in hand with parents.",
 v1h:"Warmth",v1p:"A caring, family-like setting.",v2h:"Energy",v2p:"Projects, outings and activities all year.",
 v3h:"Communication",v3p:"A close, regular bond with families.",v4h:"Excellence",v4p:"Solid foundations for success.",
 peEy:"Our teaching",peH:"Learning together, at each child's pace",
@@ -501,14 +703,14 @@ c1h:"Cooperative learning",c1p:"A school project built on mutual help: pupils le
 c2h:"Motivate and reward",c2p:"The management encourages pupils and teachers with prizes and awards that boost the desire to learn.",
 c3h:"Fair assessment",c3p:"An assessment system designed to help each child progress rather than compete.",
 c4h:"Communication",c4p:"Special importance is given to dialogue between the school, pupils and parents.",
-viEy:"School life",viH:"At École Chems…",
-viP:"School doesn't stop at the classroom door. Outings, sport and workshops shape our pupils' year.",
-atChems:"At École Chems",l1:"we explore",l2:"I play sport",l3:"I create & play",l4:"I grow",
+viEy:"Outings & school life",viH:"We study, of course… <span>but we never forget the fun!</span>",
+viP:"The joy of going out together, travelling together and having a good time. Our outings mix discovery, games, sport and creative workshops.",
+atChems:"At École Chems",l1:"we explore",l2:"I play sport",l3:"I create",l4:"we play together",
 l1c:"Every outing has an educational and cultural purpose: farm, vegetable garden, animals, fruit picking…",
 l2c:"Football, team games and motor skills on a large outdoor field.",
-l3c:"Lunchtime enrichment workshops: board games, colouring, crafts…",
-l4c:"Independence, self-confidence and living together: values we nurture every day.",
-adEy:"Admissions",adH:"Enrolling your child is simple",adP:"We take the time to meet every family. Here's how enrolment works at École Chems.",
+l3c:"Outdoor creative workshops: painting, pottery, crafts… and everyone goes home with their creation.",
+l4c:"Team games, open spaces and lots of laughter: going out together also means learning to live together.",
+adEy:"Admissions",adH:"Enrolling your child is simple",adP:"We take the time to meet every family. Here's how enrolment works at Chems School Group.",
 s1h:"Call us",s1p:"A first chat to answer your questions.",s2h:"Visit the school",s2p:"Meet the team and discover the premises with your child.",
 s3h:"Prepare the file",s3p:"We give you the list of documents and the tuition fees.",s4h:"Welcome!",s4p:"Your child joins the big Chems family.",
 boxH:"Limited places: book a visit",boxP:"Tuition fees and available places are shared by phone or during your visit.",
@@ -520,10 +722,48 @@ q4:"Which languages are taught?",a4:"French and Arabic are at the heart of learn
 q5:"What happens outside lessons?",a5:"Outdoor sport, educational and cultural outings, lunchtime workshops (board games, colouring…) and projects all year round.",
 coEy:"Contact",coH:"Come and meet us",coP:"Our team will gladly answer and welcome you by appointment.",
 ciTel:"Phone",ciAdr:"Address",adr:"No. 6, Rue Neufchatel, Belvédère, Casablanca",
-foot:"© 2026 École Chems · Belvédère, Casablanca",up:"Back to top",
-strip:["Cooperative learning","Educational outings","Outdoor sport","Lunchtime workshops","Close to parents","A lively team"]
+foot:"© 2026 Chems School Group · Belvédère, Casablanca",up:"Back to top",
+nav6:"Nursery → Bac",
+m0:"Nursery · Kindergarten · Primary · Middle · High school",
+paEy:"One journey",
+paH:"From nursery to the bac",
+paP:"Your child can do their whole schooling with us: the same values and the same caring team, from their first steps to the baccalaureate.",
+t1l:"Nursery",
+t1h:"First discoveries, first friends",
+t1p:"Movement, play and gentleness in a colourful, safe space.",
+t2l:"Kindergarten",
+t2h:"Learning through play",
+t2p:"Colours, seasons, days of the week… and the joy of discovering together.",
+t3l:"Primary",
+t3h:"Solid foundations",
+t3p:"Reading, writing, maths and reasoning, in French and Arabic, with cooperative learning.",
+t4l:"Middle school",
+t4h:"Growing as a team",
+t4p:"Independence, study skills and team spirit, in and out of class.",
+t5l:"High school",
+t5h:"Heading for the bac",
+t5p:"Demanding, caring support to prepare the baccalaureate with confidence.",
+t6l:"Guidance",
+t6h:"Preparing for after the bac",
+t6p:"At the education fair, our students meet universities and top schools in Morocco and abroad.",
+t7l:"Baccalaureate",
+t7h:"Our first graduating class!",
+t7p:"Our first pupils have completed the journey. Congratulations to our graduates!",
+prEy:"Our graduates",
+prH:"A new graduating class every year",
+prP:"This is where we'll celebrate every graduating class of Chems School Group. It all starts with the first one.",
+pr1s:"Class no. 1",
+pr1h:"Our first graduating class",
+pr1p:"Ceremony photos coming soon ☀",
+pr2s:"Class no. 2",
+pr2h:"Next year…",
+pr2p:"Our high-schoolers are already preparing.",
+ribHint:"Click a photo to enlarge it",
+q6:"Which levels do you welcome?",
+a6:"The whole school journey, from nursery to the baccalaureate: nursery, kindergarten, primary, middle and high school.",
+strip:["Nursery to bac", "Cooperative learning", "Outings & trips", "Outdoor sport", "Creative workshops", "Education fair", "Close to parents"]
 }};
-T.fr.strip=["Pédagogie coopérative","Sorties pédagogiques","Sport en plein air","Ateliers du midi","Proches des parents","Équipe dynamique"];
+T.fr.strip=["De la crèche au bac", "Pédagogie coopérative", "Sorties & voyages", "Sport en plein air", "Ateliers créatifs", "Salon de l'orientation", "Proches des parents"];
 document.querySelectorAll('[data-i18n]').forEach(el=>{T.fr[el.dataset.i18n]??=el.innerHTML});
 
 function setLang(l){
@@ -572,6 +812,77 @@ function glide(y){
   function step(ts){t0??=ts;const p=Math.min((ts-t0)/dur,1);scrollTo(0,start+dist*ease(p));if(p<1)requestAnimationFrame(step)}
   requestAnimationFrame(step);
 }
+/* ---------- frise crèche -> bac : vertical scroll drives horizontal track ---------- */
+const par=document.getElementById('parcours'),track=document.getElementById('track'),
+      fill=document.getElementById('roadFill'),rsun=document.getElementById('roadSun'),
+      stops=[...track.querySelectorAll('.stop')],line=fill.parentElement;
+let parDist=0;
+const wide=()=>innerWidth>820;
+function layoutPar(){
+  if(!wide()){par.style.height='';track.style.transform='';return}
+  parDist=Math.max(0,track.offsetWidth-innerWidth);
+  par.style.height=(par.querySelector('.pin').offsetHeight+parDist)+'px';
+  movePar();
+}
+function movePar(){
+  if(!wide())return;
+  const r=par.getBoundingClientRect(),span=par.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/(span||1)));
+  const rtl=document.documentElement.dir==='rtl';
+  track.style.transform=`translateX(${(rtl?1:-1)*p*parDist}px)`;
+  fill.style.width=(p*100)+'%';
+  rsun.style.insetInlineStart=(p*100)+'%';
+  rsun.style.transform=`rotate(${(rtl?-1:1)*p*540}deg)`;
+  const mid=innerWidth/2;let best=null,bd=1e9;
+  stops.forEach(s=>{const b=s.getBoundingClientRect();const d=Math.abs(b.left+b.width/2-mid);if(d<bd){bd=d;best=s}});
+  if(p>.96)best=stops.at(-1);
+  stops.forEach(s=>s.classList.toggle('on',s===best));
+}
+addEventListener('resize',layoutPar);addEventListener('load',layoutPar);layoutPar();
+addEventListener('scroll',movePar,{passive:true});
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(layoutPar)));
+
+/* ---------- living layer: things follow the mouse ---------- */
+const fine=matchMedia('(pointer:fine)').matches;
+let mx=0,my=0,tx=0,ty=0;
+if(fine){
+  addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  const heroPhoto=document.querySelector('.hero-photo'),bubbles=document.querySelectorAll('.bubble');
+  (function loop(){
+    tx+=(mx-tx)*.07;ty+=(my-ty)*.07;
+    heroPhoto.style.transform=`translate(${tx*-18}px,${ty*-18}px)`;
+    bubbles.forEach((b,i)=>b.style.translate=`${tx*(i?34:-30)}px ${ty*(i?26:-24)}px`);
+    rays.style.translate=`${tx*12}px ${ty*12}px`;
+    requestAnimationFrame(loop);
+  })();
+  stops.forEach(s=>{
+    s.addEventListener('mousemove',e=>{const b=s.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+      s.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${y*-10}deg) translateY(-6px)`});
+    s.addEventListener('mouseleave',()=>s.style.transform='');
+  });
+}
+
+/* ---------- outings ribbon: drifts on its own, steered by the mouse ---------- */
+const ribbon=document.getElementById('ribbon'),rt=document.getElementById('ribbonTrack');
+rt.innerHTML+=rt.innerHTML;
+let rx=0,rv=-.35,rTarget=-.35;
+if(fine)ribbon.addEventListener('mousemove',e=>{const b=ribbon.getBoundingClientRect();rTarget=((e.clientX-b.left)/b.width-.5)*-4});
+ribbon.addEventListener('mouseleave',()=>rTarget=-.35);
+(function drift(){
+  rv+=(rTarget-rv)*.05;rx+=rv;const half=rt.scrollWidth/2;
+  if(rx<=-half)rx+=half;if(rx>0)rx-=half;
+  rt.style.transform=`translateX(${rx}px)`;requestAnimationFrame(drift);
+})();
+
+/* ---------- lightbox ---------- */
+const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
+document.querySelectorAll('.ribbon-track img,.collage img,.stop .ph img').forEach(img=>{
+  img.style.cursor='zoom-in';
+  img.addEventListener('click',()=>{lbImg.src=img.src;lbImg.alt=img.alt;lb.hidden=false});
+});
+lb.addEventListener('click',()=>lb.hidden=true);
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   const id=a.getAttribute('href');const el=id==='#accueil'?document.body:document.querySelector(id);
   if(!el)return;e.preventDefault();menu.classList.remove('open');
